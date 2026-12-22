@@ -2,6 +2,7 @@ export {};
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 const root = document.documentElement;
+const page = document.querySelector('.hero') ? 'home' : 'other';
 
 // Mode terang / gelap
 const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
@@ -19,6 +20,15 @@ menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
 document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.top')) setMenu(false); });
 
+// Pilihan bahasa: tetap di bagian yang sama saat berpindah, dan menutup sendiri
+const langBox = $<HTMLDetailsElement>('#lang')!;
+$$<HTMLAnchorElement>('a', langBox).forEach((a) => a.addEventListener('click', () => {
+  const here = page === 'home' ? $$('main section[id]').filter((s) => s.getBoundingClientRect().top < innerHeight / 3).pop() : undefined;
+  if (here) a.hash = here.id;
+}));
+document.addEventListener('click', (e) => { if (!langBox.contains(e.target as Node)) langBox.open = false; });
+langBox.addEventListener('keydown', (e) => { if (e.key === 'Escape') { langBox.open = false; $('summary', langBox)!.focus(); } });
+
 // Gambar yang gagal dimuat diganti latar bunga, bukan ikon rusak
 const broken = (img: HTMLImageElement) => { img.classList.add('broken'); img.parentElement?.classList.add('no-img'); };
 $$<HTMLImageElement>('img[data-photo], img[data-thumb]').forEach((img) => {
@@ -26,9 +36,9 @@ $$<HTMLImageElement>('img[data-photo], img[data-thumb]').forEach((img) => {
   img.addEventListener('error', () => broken(img));
 });
 
-// Bunga di paranada memainkan nada pentatonik
+// Bunga di paranada memainkan do, re, mi, fa, sol, la, si (C4 sampai B4)
 let ctx: AudioContext | undefined;
-const freq = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33];
+const freq = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88];
 $$<HTMLButtonElement>('.note').forEach((b) => b.addEventListener('click', () => {
   b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
   try {
@@ -66,7 +76,7 @@ const frame = (src: string, title: string, cls: string) => {
 const openEmbed = (a: HTMLAnchorElement, src: string, cls: string) => {
   $('#player-title')!.textContent = a.dataset.title || '';
   $<HTMLAnchorElement>('#player-link')!.href = a.href;
-  body.replaceChildren(frame(src, a.dataset.title || 'Konten tertanam', cls));
+  body.replaceChildren(frame(src, a.dataset.title || '', cls));
   player.className = cls; player.showModal();
 };
 player.addEventListener('close', () => body.replaceChildren());
@@ -78,7 +88,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   if (a.dataset.yt) openEmbed(a, `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`, 'is-video');
   else if (a.dataset.post === 'instagram') openEmbed(a, `https://www.instagram.com/p/${a.dataset.id}/embed/`, 'is-post');
-  else openEmbed(a, `https://platform.twitter.com/embed/Tweet.html?id=${a.dataset.id}&lang=id&dnt=true&theme=${isDark() ? 'dark' : 'light'}`, 'is-post');
+  else openEmbed(a, `https://platform.twitter.com/embed/Tweet.html?id=${a.dataset.id}&lang=${root.lang}&dnt=true&theme=${isDark() ? 'dark' : 'light'}`, 'is-post');
 });
 
 // Spotify
@@ -97,7 +107,7 @@ if (lb) {
     const b = items[at]; const thumb = $<HTMLImageElement>('img', b)!;
     lb.classList.toggle('no-img', thumb.classList.contains('broken'));
     img.src = thumb.src; img.alt = thumb.alt; img.width = Number(thumb.getAttribute('width')); img.height = Number(thumb.getAttribute('height'));
-    $('#lb-cap')!.textContent = b.dataset.caption!; $('#lb-rights')!.textContent = b.dataset.rights!; $('#lb-count')!.textContent = `${at + 1} dari ${items.length}`;
+    $('#lb-cap')!.textContent = b.dataset.caption!; $('#lb-rights')!.textContent = b.dataset.rights!; $('#lb-count')!.textContent = lb.dataset.count!.replace('{n}', String(at + 1)).replace('{t}', String(items.length));
   };
   items.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); }));
   $('.lb-prev', lb)!.addEventListener('click', () => show(at - 1));

@@ -1,0 +1,77 @@
+// Teks antarmuka: menu, judul bagian, tombol, dan label.
+import { l } from './lang';
+export const ui = {
+  skip: l('Lewati ke isi', 'Skip to content', '本文へ移動'),
+  mainNav: l('Navigasi utama', 'Main navigation', 'メインメニュー'),
+  footNav: l('Navigasi kaki halaman', 'Footer navigation', 'フッターメニュー'),
+  menu: l('Menu', 'Menu', 'メニュー'),
+  language: l('Pilih bahasa', 'Choose language', '言語を選ぶ'),
+  theme: l('Ganti mode terang atau gelap', 'Switch light or dark mode', 'ライト／ダークモードを切り替える'),
+  close: l('Tutup', 'Close', '閉じる'),
+  openOriginal: l('Buka di situs asli', 'Open on the original site', '元のサイトで開く'),
+  nav: {
+    tentang: l('Tentang', 'About', 'プロフィール'), perjalanan: l('Perjalanan', 'Journey', '歩み'), musik: l('Musik', 'Music', '音楽'), video: l('Video', 'Videos', '動画'),
+    galeri: l('Galeri', 'Gallery', 'ギャラリー'), kabar: l('Kabar', 'News', 'ニュース'), tautan: l('Tautan', 'Links', 'リンク'),
+  },
+  hero: {
+    role: l('Kapten Team Love, JKT48 generasi 8', 'Team Love captain, JKT48 8th generation', 'JKT48 8期生・Team Love キャプテン'),
+    lead: l('Ruang penggemar untuk mengikuti profil, perjalanan, lagu, dan kabar Fiony JKT48.', 'A fan space for Fiony JKT48: her profile, journey, songs, and latest news.', 'JKT48 フィオニーのプロフィール、歩み、楽曲、最新ニュースをまとめたファンサイトです。'),
+    meet: l('Kenali Fiony', 'Meet Fiony', 'フィオニーを知る'),
+    accounts: l('Akun resmi Fiony', 'Official accounts', '公式アカウント'),
+    staff: l('Paranada yang bisa dimainkan', 'Playable music staff', '音が鳴る五線譜'),
+    hint: l('Ketuk bunganya dari kiri ke kanan: do, re, mi, fa, sol, la, si.', 'Tap the flowers from left to right: do, re, mi, fa, sol, la, si.', '花を左から順にタップすると、ドレミファソラシが鳴ります。'),
+    play: l('Mainkan nada', 'Play note', '音を鳴らす：'),
+  },
+  about: {
+    title: l('Tentang Fiony', 'About Fiony', 'フィオニーについて'),
+    quoteBy: l('Fiony di postingan X yang masih ia sematkan sejak 2019', 'Fiony, in the X post she has kept pinned since 2019. Translated from Indonesian', '2019年からXに固定されているフィオニーの投稿より（インドネシア語からの翻訳）'),
+    bio: l('Biodata', 'Profile', '基本情報'), team: l('Tim', 'Team', 'チーム'), role: l('Peran', 'Role', '役職'),
+    captainSince: l('Kapten, diumumkan {d}', 'Captain, announced {d}', 'キャプテン（{d}発表）'),
+    checked: l('Diperiksa {d}. Angka kecil membuka', 'Checked on {d}. The small numbers open the', '{d}に確認。小さな数字から'),
+    checkedLink: l('sumbernya', 'sources', '出典'), checkedEnd: l('.', '.', 'を確認できます。'),
+  },
+  journey: {
+    title: l('Perjalanan dalam empat gerakan', 'A journey in four movements', '四つの楽章でたどる歩み'),
+    text: l('Simfoni klasik biasanya terdiri dari empat bagian. Karier Fiony di JKT48 sejauh ini juga begitu.', 'A classical symphony usually has four movements. So does Fiony’s JKT48 career so far.', '交響曲の多くは四つの楽章でできています。JKT48でのフィオニーの歩みも、これまでのところ四つの章に分かれます。'),
+    pick: l('Pilih era', 'Choose an era', '時期を選ぶ'), all: l('Semua', 'All', 'すべて'), soon: l('Akan datang', 'Upcoming', '今後の予定'), watch: l('Tonton videonya', 'Watch the video', '動画を見る'),
+  },
+  music: {
+    title: l('Musik', 'Music', '音楽'),
+    text: l('Semua lagu di sini adalah rilisan JKT48, dan labelnya menunjukkan posisi Fiony di tiap lagu.', 'Every song here is a JKT48 release. The label shows Fiony’s position in it.', '掲載曲はすべてJKT48の作品です。ラベルは各曲でのフィオニーのポジションを示します。'),
+    watchMv: l('Tonton MV {t}', 'Watch the {t} music video', '{t}のMVを見る'), watchYt: l('Tonton {t} di YouTube', 'Watch {t} on YouTube', '{t}をYouTubeで見る'),
+    listen: l('Dengarkan di Spotify', 'Listen on Spotify', 'Spotifyで聴く'), listenTo: l('Dengarkan {t} di Spotify', 'Listen to {t} on Spotify', '{t}をSpotifyで聴く'),
+    filter: l('Saring lagu menurut posisi', 'Filter songs by position', 'ポジションで絞り込む'), senbatsu: l('Senbatsu single', 'Single senbatsu', 'シングル選抜'), other: l('Lagu lainnya', 'Other songs', 'その他の曲'),
+    stage: l('Di atas panggung', 'On stage', 'ステージ'), stageNote: l('Peran di setlist teater berasal dari catatan wiki penggemar dan belum dikonfirmasi JKT48.', 'Theater setlist roles come from a fan wiki and have not been confirmed by JKT48.', '劇場公演でのポジションはファンWikiの記録によるもので、JKT48の公式確認は取れていません。'),
+    spotify: l('Putar di Spotify', 'Play on Spotify', 'Spotifyで再生'), load: l('Muat pemutar', 'Load player', 'プレーヤーを表示'), openSpotify: l('Buka Spotify', 'Open Spotify', 'Spotifyを開く'),
+  },
+  video: { title: l('Video', 'Videos', '動画'), text: l('Dari video perkenalan tahun 2019 sampai panggung perdana Team Love, semuanya dari kanal resmi.', 'From her 2019 introduction to Team Love’s first show, all from official channels.', '2019年の自己紹介動画からTeam Loveの初日公演まで、すべて公式チャンネルの動画です。') },
+  gallery: {
+    title: l('Galeri', 'Gallery', 'ギャラリー'), text: l('Foto dari arsip Symfiony, ditambah postingan yang dibuka langsung dari akun Fiony.', 'Photos from the Symfiony archive, plus posts opened directly from Fiony’s accounts.', 'Symfionyのアーカイブ写真と、フィオニー本人のアカウントの投稿を紹介します。'),
+    enlarge: l('Perbesar foto: {t}', 'Enlarge photo: {t}', '写真を拡大：{t}'), posts: l('Dari akun Fiony', 'From Fiony’s accounts', 'フィオニーの投稿'),
+    box: l('Foto diperbesar', 'Enlarged photo', '拡大写真'), prev: l('Foto sebelumnya', 'Previous photo', '前の写真'), next: l('Foto berikutnya', 'Next photo', '次の写真'), count: l('{n} dari {t}', '{n} of {t}', '{n} / {t}'),
+  },
+  news: { title: l('Kabar terbaru', 'Latest news', '最新ニュース'), official: l('Resmi JKT48', 'JKT48 official', 'JKT48公式'), media: l('Media', 'Media', 'メディア'), source: l('Sumber: {s}', 'Source: {s}', '出典：{s}') },
+  theater: {
+    schedule: l('Jadwal teater', 'Theater schedule', '公演スケジュール'), none: l('Belum ada jadwal mendatang yang tercatat di sini. Cek jadwal terbaru di situs resmi JKT48.', 'No upcoming shows are listed here right now. See the official JKT48 site for the latest schedule.', '現在、掲載中の公演予定はありません。最新の日程はJKT48公式サイトをご確認ください。'),
+    checked: l('Jadwal diperiksa {d}', 'Schedule checked on {d}', '{d}に日程を確認'),
+  },
+  links: { title: l('Ikuti Fiony', 'Follow Fiony', 'フィオニーをフォロー'), text: l('Keempat akun ini resmi milik Fiony.', 'These four accounts are officially Fiony’s.', '以下の4つはフィオニーの公式アカウントです。') },
+  foot: {
+    disc: l('Symfiony adalah situs buatan penggemar. Situs ini independen dan tidak berafiliasi dengan JKT48, manajemennya, maupun Fiony.', 'Symfiony is a fan-made website. It is independent and not affiliated with JKT48, its management, or Fiony.', 'Symfionyはファンが制作した非公式サイトです。JKT48、運営会社、フィオニー本人とは関係ありません。'),
+    explore: l('Jelajahi', 'Explore', 'サイト内'), accounts: l('Akun resmi Fiony', 'Fiony’s official accounts', 'フィオニー公式アカウント'), sources: l('Sumber informasi', 'Sources', '出典一覧'),
+    rights: l('Foto, musik, dan video adalah milik pemegang hak masing-masing. Pemilik foto yang ingin fotonya dihapus bisa menghubungi', 'Photos, music, and videos belong to their respective rights holders. To have a photo of yours removed, contact', '写真、音楽、動画の権利は各権利者に帰属します。写真の削除をご希望の権利者の方は、こちらまでご連絡ください：'),
+    updated: l('Diperbarui {d}. Dibuat oleh', 'Updated {d}. Made by', '最終更新：{d}　制作：'),
+  },
+  sources: {
+    pageTitle: l('Sumber informasi | Symfiony', 'Sources | Symfiony', '出典一覧 | Symfiony'),
+    desc: l('Daftar sumber untuk setiap fakta di Symfiony, lengkap dengan jenis sumber dan tanggal pemeriksaan.', 'The source behind every fact on Symfiony, with its type and the date it was checked.', 'Symfionyに掲載している情報の出典を、種類と確認日とともにまとめています。'),
+    title: l('Sumber informasi', 'Sources', '出典一覧'),
+    lead: l('Nomor kecil di halaman utama merujuk ke daftar ini. Kalau dua sumber berbeda, data resmi terbaru dari JKT48 yang dipakai.', 'The small numbers on the main page point to this list. Where two sources disagree, the latest official JKT48 data is used.', 'メインページの小さな数字は、この一覧の番号です。出典によって内容が異なる場合は、JKT48の最新の公式情報を採用しています。'),
+    conflicts: l('Data yang pernah berbeda', 'Where sources disagreed', '出典によって異なっていた情報'), list: l('Daftar sumber', 'Source list', '出典'),
+    official: l('Resmi', 'Official', '公式'), media: l('Media', 'Media', 'メディア'), community: l('Komunitas', 'Community', 'コミュニティ'),
+    checked: l('Diperiksa {d}.', 'Checked on {d}.', '{d}に確認。'),
+    note: l('Terakhir diperbarui {d}. Tanggal terbit sebagian artikel media diperkirakan dari data mesin pencari.', 'Last updated {d}. Some media publication dates are estimated from search engine data.', '最終更新：{d}。一部の記事の公開日は検索エンジンの情報に基づく推定です。'),
+    label: l('Sumber {n}: {s}', 'Source {n}: {s}', '出典{n}：{s}'),
+  },
+};
+export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));

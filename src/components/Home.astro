@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from './Src.astro';
+import Icon from './Icon.astro';
+import Blossom from './Blossom.astro';
+import Photo from './Photo.astro';
+import VideoCard from './VideoCard.astro';
+import { site } from '../data/site';
+import { profile, facts, biography } from '../data/profile';
+import { movements, milestones } from '../data/timeline';
+import { songs, stages, roleLabel, spotifyEmbeds } from '../data/songs';
+import { videos } from '../data/videos';
+import { news } from '../data/news';
+import { sourceIndex } from '../data/sources';
+import { theater, events, eventsNote, eventsVerified, formatTime } from '../data/events';
+import { photos, posts } from '../data/gallery';
+import { fionyLinks, resources } from '../data/links';
+import { formatDate, formatMonth, sourcesPath, tr, type Lang } from '../i18n/lang';
+import { ui, fill } from '../i18n/ui';
+const lang = Astro.currentLocale as Lang;
+const t = (v: Parameters<typeof tr>[0]) => tr(v, lang);
+const d = (x: string) => formatDate(x, lang);
+const q = (v: Parameters<typeof tr>[0], text: string) => fill(t(v), { t: text });
+
+// Garis paranada di hero: lima garis bergelombang, bunga duduk di atasnya sebagai not
+const wave = (x: number) => 70 - 25 * Math.sin((Math.PI * (x - 500)) / 850);
+const line = (i: number) => Array.from({ length: 51 }, (_, k) => `${k ? 'L' : 'M'}${k * 20} ${(wave(k * 20) + (i - 2) * 17).toFixed(1)}`).join('');
+// Tujuh nada solfege naik setengah spasi demi setengah spasi, dari kiri ke kanan
+const solfege = lang === 'ja' ? ['ド', 'レ', 'ミ', 'ファ', 'ソ', 'ラ', 'シ'] : ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'];
+const noteY = (x: number, i: number) => (((wave(x * 10) + (3 - i) * 8.5) / 140) * 100).toFixed(1);
+const notes = solfege.map((name, i) => { const x = 5 + i * 9; const m = 8 + i * 14; return { name, i, pos: `--x:${x}%;--y:${noteY(x, i)}%;--mx:${m}%;--my:${noteY(m, i)}%;--d:${(0.7 + i * 0.11).toFixed(2)}s` }; });
+
+const sorted = [...milestones].sort((a, b) => a.date.localeCompare(b.date));
+const featured = songs.filter((s) => s.featured);
+const rest = songs.filter((s) => !s.featured).sort((a, b) => b.date.localeCompare(a.date));
+const latest = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const postUrl = (p: (typeof posts)[number]) => p.platform === 'instagram' ? `https://www.instagram.com/p/${p.id}/` : `https://x.com/A_FionyJKT48/status/${p.id}`;
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="hero-role">{t(ui.hero.role)}</p>
+        <h1><span class="first">Fiony</span> <span class="last">Alveria Tantri</span></h1>
+        <p class="lead">{t(ui.hero.lead)}</p>
+        <div class="btns"><a class="btn" href="#tentang">{t(ui.hero.meet)}</a><a class="btn ghost" href="#tautan">{t(ui.hero.accounts)}</a></div>
+      </div>
+      <figure class="hero-photo"><div class="arch"><Photo file="bio-fiony.jpg" eager sizes="(max-width: 760px) 78vw, 400px" /></div><figcaption>{site.tagline}</figcaption></figure>
+    </div>
+    <div class="staff" role="group" aria-label={t(ui.hero.staff)}>
+      <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <path d={line(i)} />)}</svg>
+      {notes.map((n) => <button type="button" class="note" data-note={n.i} style={n.pos} aria-label={`${t(ui.hero.play)} ${n.name}`}><Blossom /><span aria-hidden="true">{n.name}</span></button>)}
+    </div>
+    <p class="staff-hint wrap">{t(ui.hero.hint)}</p>
+  </section>
+
+  <section id="tentang" class="wrap sec about">
+    <div class="bio">
+      <h2>{t(ui.about.title)}</h2>
+      {biography.map((b) => <p>{t(b.text)}<Src ids={b.src} /></p>)}
+      <figure class="quote"><blockquote>{t(profile.pinnedQuote.text)}</blockquote><figcaption>{t(ui.about.quoteBy)}<Src ids={profile.pinnedQuote.src} /></figcaption></figure>
+    </div>
+    <div class="facts">
+      <h3>{t(ui.about.bio)}</h3>
+      <dl>{facts.map((f) => <div><dt>{t(f.label)}</dt><dd>{t(f.value)}<Src ids={f.src} />{f.note && <small>{t(f.note)}</small>}</dd></div>)}
+        <div><dt>{t(ui.about.team)}</dt><dd>{profile.team}<Src ids={['jkt48-profile']} /></dd></div>
+        <div><dt>{t(ui.about.role)}</dt><dd>{fill(t(ui.about.captainSince), { d: d(profile.positionSince) })}<Src ids={['jawapos-kapten', 'idn-kapten']} /></dd></div>
+      </dl>
+      <p class="checked">{fill(t(ui.about.checked), { d: d(profile.lastVerified) })} <a href={sourcesPath(lang)}>{t(ui.about.checkedLink)}</a>{t(ui.about.checkedEnd)}</p>
+    </div>
+  </section>
+
+  <section id="perjalanan" class="hall">
+    <div class="wrap sec">
+      <div class="sec-head"><h2>{t(ui.journey.title)}</h2><p>{t(ui.journey.text)}</p></div>
+      <div class="moves" role="group" aria-label={t(ui.journey.pick)}>
+        <button type="button" aria-pressed="true" data-move="all">{t(ui.journey.all)}</button>
+        {movements.map((m) => <button type="button" aria-pressed="false" data-move={m.id}><b>{m.numeral}</b> {m.title}</button>)}
+      </div>
+      {movements.map((m) => (
+        <section class="move" data-movement={m.id} aria-labelledby={`mv-${m.id}`}>
+          <header><span class="num" aria-hidden="true">{m.numeral}</span><h3 id={`mv-${m.id}`}>{m.title}</h3><p class="tempo"><i>{m.tempo}</i>, {t(m.years)}</p><p>{t(m.intro)}</p></header>
+          <ol>
+            {sorted.filter((x) => x.movement === m.id).map((x, i) => (
+              <li class:list={{ hi: x.highlight, soon: x.upcoming }} style={`--p:${[0, 1, 2, 3, 2, 1, 3, 4][i % 8]}`}>
+                <Blossom />
+                <div><p class="when">{x.dateLabel ? t(x.dateLabel) : <time datetime={x.date}>{d(x.date)}</time>}{x.upcoming && <span class="tag">{t(ui.journey.soon)}</span>}</p>
+                <h4>{t(x.title)}</h4><p>{t(x.text)}<Src ids={x.src} /></p>
+                {x.video && <a class="watch" href={`https://www.youtube.com/watch?v=${x.video}`} data-yt={x.video} data-title={t(x.title)} target="_blank" rel="noopener"><Icon name="play" size={16} /> {t(ui.journey.watch)}</a>}</div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section id="musik" class="wrap sec">
+    <div class="sec-head"><h2>{t(ui.music.title)}</h2><p>{t(ui.music.text)}</p></div>
+    <div class="feat">
+      {featured.map((s) => (
+        <article>
+          <a class="thumb" href={`https://www.youtube.com/watch?v=${s.youtube}`} data-yt={s.youtube} data-title={s.title} target="_blank" rel="noopener" aria-label={q(ui.music.watchMv, s.title)}><img src={`https://i.ytimg.com/vi/${s.youtube}/hqdefault.jpg`} width="480" height="360" alt="" loading="lazy" decoding="async" data-thumb /><span class="play"><Icon name="play" size={28} /></span></a>
+          <span class="role center">{t(roleLabel[s.role])}</span>
+          <h3>{s.title}</h3>
+          <p>{t(s.note!)}<Src ids={s.src} /></p>
+          <p class="meta">{t(s.release)} · <time datetime={s.date}>{d(s.date)}</time></p>
+          <p class="acts"><a href={`https://open.spotify.com/${s.spotify}`} target="_blank" rel="noopener"><Icon name="spotify" size={17} /> {t(ui.music.listen)}</a></p>
+        </article>
+      ))}
+    </div>
+    <div class="filters" role="group" aria-label={t(ui.music.filter)}><button type="button" aria-pressed="true" data-role="all">{t(ui.journey.all)}</button><button type="button" aria-pressed="false" data-role="senbatsu">{t(ui.music.senbatsu)}</button><button type="button" aria-pressed="false" data-role="participant">{t(ui.music.other)}</button></div>
+    <ul class="songs">
+      {rest.map((s) => (
+        <li data-song={s.role}>
+          <span class="yr">{s.date.slice(0, 4)}</span>
+          <div><h3>{s.title}<Src ids={s.src} /></h3>{lang === 'ja' && s.original && <p>{s.original}</p>}<p>{t(s.release)}{s.note && `${lang === 'ja' ? '。' : '. '}${t(s.note)}`}</p></div>
+          <span class="role">{t(roleLabel[s.role])}</span>
+          <span class="acts">{s.youtube && <a href={`https://www.youtube.com/watch?v=${s.youtube}`} data-yt={s.youtube} data-title={s.title} target="_blank" rel="noopener" aria-label={q(ui.music.watchYt, s.title)}><Icon name="play" /></a>}{s.spotify && <a href={`https://open.spotify.com/${s.spotify}`} target="_blank" rel="noopener" aria-label={q(ui.music.listenTo, s.title)}><Icon name="spotify" /></a>}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="two">
+      <div>
+        <h3 class="sub">{t(ui.music.stage)}</h3>
+        <ul class="stages">{stages.map((s) => <li><b>{lang === 'ja' && s.original ? `${s.original}（${s.title}）` : s.title}</b><span class="role">{t(s.role)}</span><p>{t(s.where)}<Src ids={s.src} /></p></li>)}</ul>
+        <p class="checked">{t(ui.music.stageNote)}</p>
+      </div>
+      <div>
+        <h3 class="sub">{t(ui.music.spotify)}</h3>
+        {spotifyEmbeds.map((s) => <div class="spot" data-spot={s.path} data-title={s.title}><Icon name="spotify" size={30} /><div><b>{s.title}</b><small>{t(s.by)}<Src ids={s.src} /></small><p>{t(s.text)}</p><p class="acts"><button type="button" class="btn sm">{t(ui.music.load)}</button><a href={`https://open.spotify.com/${s.path}`} target="_blank" rel="noopener">{t(ui.music.openSpotify)}</a></p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="wrap sec">
+    <div class="sec-head"><h2>{t(ui.video.title)}</h2><p>{t(ui.video.text)}</p></div>
+    <div class="vgrid">{videos.map((v) => <VideoCard id={v.id} title={t(v.title)} meta={t(v.category)} date={v.date} />)}</div>
+  </section>
+
+  <section id="galeri" class="wrap sec">
+    <div class="sec-head"><h2>{t(ui.gallery.title)}</h2><p>{t(ui.gallery.text)}</p></div>
+    <div class="masonry">{photos.map((p, i) => <button type="button" class:list={["ph", p.shape]} data-photo-index={i} data-caption={t(p.caption)} data-rights={t(p.rights)} aria-label={q(ui.gallery.enlarge, t(p.caption))}><Photo file={p.file} sizes={p.shape === 'wide' ? '(max-width: 760px) 92vw, 580px' : '(max-width: 760px) 60vw, 400px'} /></button>)}</div>
+    <h3 class="sub">{t(ui.gallery.posts)}</h3>
+    <ul class="posts">{posts.map((p) => <li><a href={postUrl(p)} data-post={p.platform} data-id={p.id} data-title={t(p.label)} target="_blank" rel="noopener"><Icon name={p.platform} size={22} /><b>{t(p.label)}</b><time datetime={p.date}>{d(p.date)}</time></a></li>)}</ul>
+  </section>
+
+  <section id="kabar" class="wrap sec newsgrid">
+    <div>
+      <h2>{t(ui.news.title)}</h2>
+      <ol class="news">{latest.map((n) => { const s = sourceIndex.get(n.src)!; return <li><p class="when"><time datetime={n.date}>{d(n.date)}</time><span class:list={['tag', n.kind]}>{n.kind === 'official' ? t(ui.news.official) : t(ui.news.media)}</span></p><h3><a href={s.url} target="_blank" rel="noopener">{t(n.title)}</a></h3><p>{t(n.text)}</p><p class="meta">{fill(t(ui.news.source), { s: t(s.publisher) })}</p></li>; })}</ol>
+    </div>
+    <aside id="teater">
+      <h2>{theater.name}</h2>
+      <address>{theater.address.map((a, i) => <span>{t(a)}{i === theater.address.length - 1 && <Src ids={theater.src} />}</span>)}</address>
+      <ul class="access">{theater.access.map((a) => <li>{t(a)}</li>)}</ul>
+      <h3>{t(ui.theater.schedule)}</h3>
+      <ul class="events">{events.map((e) => <li data-event={e.date}><time datetime={e.date}><b>{Number(e.date.slice(8))}</b>{formatMonth(e.date, lang)}</time><div><b>{e.title}</b><small>{formatTime(e.time, lang)} · {t(e.by)}</small></div></li>)}</ul>
+      <p id="no-events" hidden>{t(ui.theater.none)}</p>
+      <p class="checked" id="events-note">{t(eventsNote)}</p>
+      <p class="checked">{fill(t(ui.theater.checked), { d: d(eventsVerified) })}<Src ids={['jkt48-schedule', 'idn-jadwal']} /></p>
+      <p class="btns">{theater.links.map((l, i) => <a class:list={['btn', 'sm', i && 'ghost']} href={l.url} target="_blank" rel="noopener">{t(l.label)}</a>)}</p>
+    </aside>
+  </section>
+
+  <section id="tautan" class="wrap sec">
+    <div class="sec-head"><h2>{t(ui.links.title)}</h2><p>{t(ui.links.text)}</p></div>
+    <div class="social">{fionyLinks.map((l) => <a href={l.url} target="_blank" rel="noopener"><Icon name={l.icon} size={28} /><b>{t(l.label)}</b><span>{t(l.handle)}</span><small>{t(l.text!)}</small></a>)}</div>
+    <div class="res">{resources.map((g) => <div><h3 class="sub">{t(g.group)}</h3><ul>{g.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener"><Icon name={l.icon} size={18} /><span><b>{t(l.label)}</b><small>{t(l.handle)}</small></span></a></li>)}</ul></div>)}</div>
+  </section>
+
+  <dialog id="lightbox" data-count={t(ui.gallery.count)} aria-label={t(ui.gallery.box)}>
+    <button class="ib" type="button" data-close aria-label={t(ui.close)}><Icon name="close" /></button>
+    <button class="ib lb-prev" type="button" aria-label={t(ui.gallery.prev)}><Icon name="prev" /></button>
+    <figure><img id="lb-img" alt="" /><figcaption><b id="lb-cap"></b><span id="lb-rights"></span><span id="lb-count" aria-live="polite"></span></figcaption></figure>
+    <button class="ib lb-next" type="button" aria-label={t(ui.gallery.next)}><Icon name="next" /></button>
+  </dialog>
+</Base>

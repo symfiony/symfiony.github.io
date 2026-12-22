@@ -1,6 +1,6 @@
 # Symfiony
 
-Situs penggemar untuk Fiony Alveria Tantri (Fiony JKT48). `#Blos20mingFiony`
+Situs penggemar untuk Fiony Alveria Tantri (Fiony JKT48).
 
 Dibuat dengan Astro dan TypeScript. Hasil akhirnya file statis, jadi tetap bisa memakai GitHub Pages.
 
@@ -15,7 +15,7 @@ npm run build     # hasil untuk situs yang tayang, di folder dist
 npm run offline   # build + folder pratinjau yang bisa dibuka tanpa server
 ```
 
-`npm run build` menjalankan tiga langkah: memeriksa isi data, menyiapkan foto, lalu membuat halaman.
+`npm run build` menjalankan empat langkah: memeriksa isi data, menyiapkan foto, menyiapkan font Jepang, lalu membuat halaman.
 
 ## Memperbarui isi
 
@@ -33,6 +33,7 @@ Semua isi ada di `src/data`. Komponen tampilan tidak perlu disentuh.
 | Akun dan tautan | `links.ts` |
 | Judul situs, deskripsi, tanggal pembaruan | `site.ts` |
 | Daftar sumber | `sources.ts` |
+| Teks menu, judul bagian, dan tombol | `src/i18n/ui.ts` |
 
 Cara menambah satu momen karier:
 
@@ -41,9 +42,25 @@ Cara menambah satu momen karier:
 3. Ubah `lastUpdated` di `site.ts`.
 4. Jalankan `npm run check`. Fakta tanpa sumber, tanggal salah, atau ID video salah akan menghentikan build.
 
-Kalau tim atau peran Fiony berubah, ubah `profile.ts`, lalu cari teks lama di `src/pages/index.astro` (baris peran di bagian atas), `site.ts`, dan `public/og.png`.
+Kalau tim atau peran Fiony berubah, ubah `profile.ts`, lalu `hero.role` di `src/i18n/ui.ts`, `site.ts`, dan gambar `public/og-id.png`, `og-en.png`, serta `og-ja.png`.
 
 Status fakta di `profile.ts`: `verified` untuk data dari JKT48, akun Fiony, atau media; `secondary` untuk data yang belum dikonfirmasi. Fakta berstatus `verified` tidak boleh hanya bersumber dari wiki.
+
+## Bahasa
+
+| Bahasa | Alamat |
+|---|---|
+| Indonesia | `/` |
+| Inggris | `/en/` |
+| Jepang | `/ja/` |
+
+Setiap teks ditulis sekaligus dalam tiga bahasa:
+
+```ts
+title: l('Kabar terbaru', 'Latest news', '最新ニュース')
+```
+
+Teks yang sama di semua bahasa, seperti judul lagu, cukup ditulis sebagai string biasa. Tanggal diformat otomatis. `npm run check` menghentikan build kalau ada terjemahan yang kosong.
 
 ## Foto
 

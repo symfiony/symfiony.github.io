@@ -1,6 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Halaman tidak ditemukan | Symfiony" path="/404" noindex>
-  <div class="wrap sec nf"><h1>Halaman ini tidak ada</h1><p class="lead">Alamatnya mungkin berubah sejak situs diperbarui.</p><p class="btns"><a class="btn" href="/">Ke halaman utama</a></p></div>
+<Base title="404 | Symfiony" noindex>
+  <div class="wrap sec nf">
+    <h1>Halaman ini tidak ada</h1>
+    <p class="lead">Alamatnya mungkin berubah sejak situs diperbarui.</p>
+    <p class="lead" lang="en">This page does not exist.</p>
+    <p class="lead" lang="ja">ページが見つかりません。</p>
+    <p class="btns"><a class="btn" href="/">Ke halaman utama</a><a class="btn ghost" href="/en/" lang="en">English</a><a class="btn ghost" href="/ja/" lang="ja">日本語</a></p>
+  </div>
 </Base>

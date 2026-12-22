@@ -5,52 +5,63 @@ import { profile } from '../data/profile';
 import { fionyLinks } from '../data/links';
 import Icon from '../components/Icon.astro';
 import Blossom from '../components/Blossom.astro';
-const { title = site.title, description = site.description, path = '/', noindex = false } = Astro.props;
+import { langs, langName, langShort, ogLocale, home, sourcesPath, formatDate, tr, type Lang } from '../i18n/lang';
+import { ui, fill } from '../i18n/ui';
 import fDisplay from '@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2?url';
 import fBody from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
-const canonical = site.url + path;
-const nav = [['Tentang', 'tentang'], ['Perjalanan', 'perjalanan'], ['Musik', 'musik'], ['Video', 'video'], ['Galeri', 'galeri'], ['Kabar', 'kabar'], ['Tautan', 'tautan']];
+import fJa from '../assets/kaisei-opti-ja.woff2?url';
+const lang = Astro.currentLocale as Lang;
+const t = (v: Parameters<typeof tr>[0]) => tr(v, lang);
+const { title = t(site.title), description = t(site.description), page = 'home', noindex = false } = Astro.props as { title?: string; description?: string; page?: 'home' | 'sources'; noindex?: boolean };
+const pathOf = (x: Lang) => (page === 'sources' ? sourcesPath(x) : home(x));
+const canonical = site.url + pathOf(lang);
+const ogImage = `${site.url}/og-${lang}.png`;
+const nav = Object.entries(ui.nav).map(([id, label]) => [t(label), `${home(lang)}#${id}`]);
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: site.name, url: site.url + '/', inLanguage: 'id', description: site.description },
-    { '@type': 'ProfilePage', url: site.url + '/', dateModified: site.lastUpdated, mainEntity: { '@type': 'Person', name: profile.name, alternateName: ['Fiony JKT48', 'Fiony Alveria'], birthDate: profile.birthday, jobTitle: profile.position, memberOf: { '@type': 'MusicGroup', name: 'JKT48', url: 'https://jkt48.com/' }, sameAs: fionyLinks.map((l) => l.url) } },
+    { '@type': 'WebSite', name: site.name, url: site.url + home(lang), inLanguage: lang, description: t(site.description) },
+    { '@type': 'ProfilePage', inLanguage: lang, url: site.url + home(lang), dateModified: site.lastUpdated, mainEntity: { '@type': 'Person', name: profile.name, alternateName: ['Fiony JKT48', 'Fiony Alveria', 'フィオニー'], birthDate: profile.birthday, jobTitle: t(profile.position), memberOf: { '@type': 'MusicGroup', name: 'JKT48', url: 'https://jkt48.com/' }, sameAs: fionyLinks.map((l) => l.url) } },
   ],
 };
-const foot = site.lastUpdated;
-import { tanggal } from '../data/format';
 ---
 <!doctype html>
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && langs.map((x) => <link rel="alternate" hreflang={x} href={site.url + pathOf(x)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={site.url + pathOf('id')} />}
     <meta name="theme-color" content="#fbf8ff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1224" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} /><meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-    <meta property="og:image" content={site.url + '/og.png'} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Symfiony, #Blos20mingFiony" />
-    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={site.url + '/og.png'} />
-    <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin /><link rel="preload" href={fBody} as="font" type="font/woff2" crossorigin />
+    <meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={`${site.name}, ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
+    <link rel="preload" href={fDisplay} as="font" type="font/woff2" crossorigin /><link rel="preload" href={fBody} as="font" type="font/woff2" crossorigin />{lang === 'ja' && <link rel="preload" href={fJa} as="font" type="font/woff2" crossorigin />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       document.documentElement.classList.add('js');
       try { var t = localStorage.getItem('symfiony-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
-    {path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    {page === 'home' && !noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
   </head>
   <body>
-    <a class="skip" href="#isi">Lewati ke isi</a>
+    <a class="skip" href="#isi">{t(ui.skip)}</a>
     <header class="top">
-      <a class="brand" href="/"><Blossom />Symfiony</a>
-      <nav id="menu" aria-label="Navigasi utama">
-        {nav.map(([l, h]) => <a href={`/#${h}`}>{l}</a>)}
+      <a class="brand" href={home(lang)}><Blossom />Symfiony</a>
+      <nav id="menu" aria-label={t(ui.mainNav)}>
+        {nav.map(([label, href]) => <a href={href}>{label}</a>)}
       </nav>
-      <button class="ib" id="theme" type="button" aria-label="Ganti mode terang atau gelap"><Icon name="sun" /></button>
-      <button class="ib" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="m-open"><Icon name="menu" /></span><span class="m-close"><Icon name="close" /></span></button>
+      <details class="lang" id="lang">
+        <summary aria-label={`${t(ui.language)}: ${langName[lang]}`}><Icon name="globe" size={18} />{langShort[lang]}<Icon name="chevron" size={14} /></summary>
+        <ul>{langs.map((x) => <li><a href={pathOf(x)} hreflang={x} lang={x} aria-current={x === lang ? 'true' : undefined}>{langName[x]}</a></li>)}</ul>
+      </details>
+      <button class="ib" id="theme" type="button" aria-label={t(ui.theme)}><Icon name="sun" /></button>
+      <button class="ib" id="burger" type="button" aria-label={t(ui.menu)} aria-expanded="false" aria-controls="menu"><span class="m-open"><Icon name="menu" /></span><span class="m-close"><Icon name="close" /></span></button>
     </header>
     <main id="isi" tabindex="-1"><slot /></main>
     <footer class="foot">
@@ -58,20 +69,20 @@ import { tanggal } from '../data/format';
         <div>
           <p class="foot-brand">Symfiony</p>
           <p class="foot-tag">{site.tagline}</p>
-          <p class="disc">Symfiony adalah situs buatan penggemar. Situs ini independen dan tidak berafiliasi dengan JKT48, manajemennya, maupun Fiony.</p>
+          <p class="disc">{t(ui.foot.disc)}</p>
         </div>
-        <nav aria-label="Navigasi kaki halaman"><h2>Jelajahi</h2>{nav.map(([l, h]) => <a href={`/#${h}`}>{l}</a>)}<a href="/sumber/">Sumber informasi</a></nav>
-        <nav aria-label="Akun resmi Fiony"><h2>Akun resmi Fiony</h2>{fionyLinks.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</nav>
+        <nav aria-label={t(ui.footNav)}><h2>{t(ui.foot.explore)}</h2>{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href={sourcesPath(lang)}>{t(ui.foot.sources)}</a></nav>
+        <nav aria-label={t(ui.foot.accounts)}><h2>{t(ui.foot.accounts)}</h2>{fionyLinks.map((x) => <a href={x.url} target="_blank" rel="noopener">{t(x.label)}</a>)}</nav>
       </div>
       <div class="wrap foot-end">
-        <p>Foto, musik, dan video adalah milik pemegang hak masing-masing. Pemilik foto yang ingin fotonya dihapus bisa menghubungi <a href={site.maintainer.x} target="_blank" rel="noopener">@vanevaan_</a>.</p>
-        <p>Diperbarui <time datetime={foot}>{tanggal(foot)}</time>. Dibuat oleh <a href={site.maintainer.github} target="_blank" rel="noopener">{site.maintainer.name}</a>. Versi pertama berbasis <a href="https://celinesse.github.io/" target="_blank" rel="noopener">celinesse.github.io</a>.</p>
+        <p>{t(ui.foot.rights)} <a href={site.maintainer.x} target="_blank" rel="noopener">@vanevaan_</a></p>
+        <p>{fill(t(ui.foot.updated), { d: formatDate(site.lastUpdated, lang) })} <a href={site.maintainer.github} target="_blank" rel="noopener">{site.maintainer.name}</a></p>
       </div>
     </footer>
     <dialog id="player" aria-labelledby="player-title">
-      <div class="dlg-head"><p id="player-title"></p><button class="ib" type="button" data-close aria-label="Tutup"><Icon name="close" /></button></div>
+      <div class="dlg-head"><p id="player-title"></p><button class="ib" type="button" data-close aria-label={t(ui.close)}><Icon name="close" /></button></div>
       <div id="player-body"></div>
-      <a id="player-link" target="_blank" rel="noopener">Buka di situs asli</a>
+      <a id="player-link" target="_blank" rel="noopener">{t(ui.openOriginal)}</a>
     </dialog>
     <script>import '../scripts/main.ts';</script>
   </body>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { sources, conflicts } from '../data/sources';
+import { site } from '../data/site';
+import { formatDate, tr, type Lang } from '../i18n/lang';
+import { ui, fill } from '../i18n/ui';
+const lang = Astro.currentLocale as Lang;
+const t = (v: Parameters<typeof tr>[0]) => tr(v, lang);
+const d = (x: string) => formatDate(x, lang);
+const u = ui.sources;
+---
+<Base title={t(u.pageTitle)} description={t(u.desc)} page="sources">
+  <div class="wrap sec sources">
+    <h1>{t(u.title)}</h1>
+    <p class="lead">{t(u.lead)}</p>
+    <h2>{t(u.conflicts)}</h2>
+    <dl class="conf">{conflicts.map((c) => <div><dt>{t(c.label)}</dt><dd>{t(c.text)}</dd></div>)}</dl>
+    <h2>{t(u.list)}</h2>
+    <ol class="srclist">{sources.map((s, i) => <li id={s.id}><span class="n">{i + 1}</span><div><a href={s.url} target="_blank" rel="noopener">{t(s.title)}</a><p><span class:list={['tag', s.type]}>{t(u[s.type])}</span> {t(s.publisher)}{s.published && ` · ${d(s.published)}`} · {fill(t(u.checked), { d: d(s.checked) })}</p>{s.note && <p>{t(s.note)}</p>}</div></li>)}</ol>
+    <p class="checked">{fill(t(u.note), { d: d(site.lastUpdated) })}</p>
+  </div>
+</Base>

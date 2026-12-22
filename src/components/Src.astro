@@ -1,6 +1,9 @@
 ---
 import { sourceIndex } from '../data/sources';
+import { sourcesPath, tr, type Lang } from '../i18n/lang';
+import { ui, fill } from '../i18n/ui';
 const { ids } = Astro.props as { ids: string[] };
+const lang = Astro.currentLocale as Lang;
 const list = ids.map((i) => sourceIndex.get(i)!).filter(Boolean);
 ---
-<span class="src">{list.map((s) => <a href={`/sumber/#${s.id}`} aria-label={`Sumber ${s.n}: ${s.publisher}`} title={`${s.publisher}: ${s.title}`}>{s.n}</a>)}</span>
+<span class="src">{list.map((s) => <a href={`${sourcesPath(lang)}#${s.id}`} aria-label={fill(tr(ui.sources.label, lang), { n: s.n, s: tr(s.publisher, lang) })} title={`${tr(s.publisher, lang)}: ${tr(s.title, lang)}`}>{s.n}</a>)}</span>
