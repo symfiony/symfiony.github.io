@@ -1,0 +1,4 @@
+---
+const { class: c = '' } = Astro.props;
+---
+<svg class={`blossom ${c}`} viewBox="-20 -20 40 40" aria-hidden="true">{[0, 72, 144, 216, 288].map((r) => <ellipse class="petal" cy="-9.5" rx="7" ry="9.5" transform={`rotate(${r})`} />)}<circle class="eye" r="4.6" /></svg>

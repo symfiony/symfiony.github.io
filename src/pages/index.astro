@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Src from '../components/Src.astro';
+import Icon from '../components/Icon.astro';
+import Blossom from '../components/Blossom.astro';
+import Photo from '../components/Photo.astro';
+import VideoCard from '../components/VideoCard.astro';
+import { site } from '../data/site';
+import { profile, facts, biography } from '../data/profile';
+import { movements, milestones } from '../data/timeline';
+import { songs, stages, roleLabel, spotifyEmbeds } from '../data/songs';
+import { videos } from '../data/videos';
+import { news } from '../data/news';
+import { sourceIndex } from '../data/sources';
+import { theater, events, eventsNote, eventsVerified } from '../data/events';
+import { photos, posts } from '../data/gallery';
+import { fionyLinks, resources } from '../data/links';
+import { tanggal } from '../data/format';
+
+// Garis paranada di hero: lima garis bergelombang, bunga duduk di atasnya sebagai not
+const wave = (x: number) => 70 + 26 * Math.sin((x / 1000) * Math.PI * 2 + 0.6);
+const line = (i: number) => Array.from({ length: 51 }, (_, k) => `${k ? 'L' : 'M'}${k * 20} ${(wave(k * 20) + (i - 2) * 17).toFixed(1)}`).join('');
+const notes = [[5, 2], [15, 1], [26, 3], [37, 0], [48, 2], [59, -1], [94, 1]].map(([x, p], i) => ({ x, y: ((wave(x * 10) + (1 - p) * 17) / 140) * 100, i }));
+const noteNames = ['do', 're', 'mi', 'sol', 'la', 'do tinggi', 're tinggi'];
+
+const sorted = [...milestones].sort((a, b) => a.date.localeCompare(b.date));
+const featured = songs.filter((s) => s.featured);
+const rest = songs.filter((s) => !s.featured).sort((a, b) => b.date.localeCompare(a.date));
+const latest = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const postUrl = (p: (typeof posts)[number]) => p.platform === 'instagram' ? `https://www.instagram.com/p/${p.id}/` : `https://x.com/A_FionyJKT48/status/${p.id}`;
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="hero-role">Kapten Team Love, JKT48 generasi 8</p>
+        <h1><span class="first">Fiony</span> <span class="last">Alveria Tantri</span></h1>
+        <p class="lead">Ruang penggemar untuk mengikuti profil, perjalanan, lagu, dan kabar Fiony JKT48.</p>
+        <div class="btns"><a class="btn" href="#tentang">Kenali Fiony</a><a class="btn ghost" href="#tautan">Akun resmi Fiony</a></div>
+      </div>
+      <figure class="hero-photo"><div class="arch"><Photo file="bio-fiony.jpg" eager sizes="(max-width: 760px) 78vw, 400px" /></div><figcaption>{site.tagline}</figcaption></figure>
+    </div>
+    <div class="staff" role="group" aria-label="Paranada yang bisa dimainkan">
+      <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <path d={line(i)} />)}</svg>
+      {notes.map((n) => <button type="button" class="note" data-note={n.i} style={`left:${n.x}%;top:${n.y.toFixed(1)}%;--d:${(0.7 + n.i * 0.11).toFixed(2)}s`} aria-label={`Mainkan nada ${noteNames[n.i]}`}><Blossom /></button>)}
+    </div>
+    <p class="staff-hint wrap">Ketuk bunganya untuk memainkan nada.</p>
+  </section>
+
+  <section id="tentang" class="wrap sec about">
+    <div class="bio">
+      <h2>Tentang Fiony</h2>
+      {biography.map((b) => <p>{b.text}<Src ids={b.src} /></p>)}
+      <figure class="quote"><blockquote>{profile.pinnedQuote.text}</blockquote><figcaption>Fiony di postingan X yang masih ia sematkan sejak 2019<Src ids={profile.pinnedQuote.src} /></figcaption></figure>
+    </div>
+    <div class="facts">
+      <h3>Biodata</h3>
+      <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}<Src ids={f.src} />{f.note && <small>{f.note}</small>}</dd></div>)}
+        <div><dt>Tim</dt><dd>{profile.team}<Src ids={['jkt48-profile']} /></dd></div>
+        <div><dt>Peran</dt><dd>Kapten, diumumkan {tanggal(profile.positionSince)}<Src ids={['jawapos-kapten', 'idn-kapten']} /></dd></div>
+      </dl>
+      <p class="checked">Diperiksa {tanggal(profile.lastVerified)}. Angka kecil membuka <a href="/sumber/">sumbernya</a>.</p>
+    </div>
+  </section>
+
+  <section id="perjalanan" class="hall">
+    <div class="wrap sec">
+      <div class="sec-head"><h2>Perjalanan dalam empat gerakan</h2><p>Simfoni klasik biasanya terdiri dari empat bagian. Karier Fiony di JKT48 sejauh ini juga begitu.</p></div>
+      <div class="moves" role="group" aria-label="Pilih era">
+        <button type="button" aria-pressed="true" data-move="all">Semua</button>
+        {movements.map((m) => <button type="button" aria-pressed="false" data-move={m.id}><b>{m.numeral}</b> {m.title}</button>)}
+      </div>
+      {movements.map((m) => (
+        <section class="move" data-movement={m.id} aria-labelledby={`mv-${m.id}`}>
+          <header><span class="num" aria-hidden="true">{m.numeral}</span><h3 id={`mv-${m.id}`}>{m.title}</h3><p class="tempo"><i>{m.tempo}</i>, {m.years}</p><p>{m.intro}</p></header>
+          <ol>
+            {sorted.filter((x) => x.movement === m.id).map((x, i) => (
+              <li class:list={{ hi: x.highlight, soon: x.upcoming }} style={`--p:${[0, 1, 2, 3, 2, 1, 3, 4][i % 8]}`}>
+                <Blossom />
+                <div><p class="when">{x.upcoming ? x.dateLabel : <time datetime={x.date}>{x.dateLabel}</time>}{x.upcoming && <span class="tag">Akan datang</span>}</p>
+                <h4>{x.title}</h4><p>{x.text}<Src ids={x.src} /></p>
+                {x.video && <a class="watch" href={`https://www.youtube.com/watch?v=${x.video}`} data-yt={x.video} data-title={x.title} target="_blank" rel="noopener"><Icon name="play" size={16} /> Tonton videonya</a>}</div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section id="musik" class="wrap sec">
+    <div class="sec-head"><h2>Musik</h2><p>Semua lagu di sini adalah rilisan JKT48, dan labelnya menunjukkan posisi Fiony di tiap lagu.</p></div>
+    <div class="feat">
+      {featured.map((s) => (
+        <article>
+          <a class="thumb" href={`https://www.youtube.com/watch?v=${s.youtube}`} data-yt={s.youtube} data-title={s.title} target="_blank" rel="noopener" aria-label={`Tonton MV ${s.title}`}><img src={`https://i.ytimg.com/vi/${s.youtube}/hqdefault.jpg`} width="480" height="360" alt="" loading="lazy" decoding="async" data-thumb /><span class="play"><Icon name="play" size={28} /></span></a>
+          <span class="role center">{roleLabel[s.role]}</span>
+          <h3>{s.title}</h3>
+          <p>{s.note}<Src ids={s.src} /></p>
+          <p class="meta">{s.release}, <time datetime={s.date}>{tanggal(s.date)}</time></p>
+          <p class="acts"><a href={`https://open.spotify.com/${s.spotify}`} target="_blank" rel="noopener"><Icon name="spotify" size={17} /> Dengarkan di Spotify</a></p>
+        </article>
+      ))}
+    </div>
+    <div class="filters" role="group" aria-label="Saring lagu menurut posisi"><button type="button" aria-pressed="true" data-role="all">Semua</button><button type="button" aria-pressed="false" data-role="senbatsu">Senbatsu single</button><button type="button" aria-pressed="false" data-role="participant">Lagu lainnya</button></div>
+    <ul class="songs">
+      {rest.map((s) => (
+        <li data-song={s.role}>
+          <span class="yr">{s.date.slice(0, 4)}</span>
+          <div><h3>{s.title}<Src ids={s.src} /></h3><p>{s.release}{s.note && `. ${s.note}`}</p></div>
+          <span class="role">{roleLabel[s.role]}</span>
+          <span class="acts">{s.youtube && <a href={`https://www.youtube.com/watch?v=${s.youtube}`} data-yt={s.youtube} data-title={s.title} target="_blank" rel="noopener" aria-label={`Tonton ${s.title} di YouTube`}><Icon name="play" /></a>}{s.spotify && <a href={`https://open.spotify.com/${s.spotify}`} target="_blank" rel="noopener" aria-label={`Dengarkan ${s.title} di Spotify`}><Icon name="spotify" /></a>}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="two">
+      <div>
+        <h3 class="sub">Di atas panggung</h3>
+        <ul class="stages">{stages.map((s) => <li><b>{s.title}</b><span class="role">{s.role}</span><p>{s.where}<Src ids={s.src} /></p></li>)}</ul>
+        <p class="checked">Peran di setlist teater berasal dari catatan wiki penggemar dan belum dikonfirmasi JKT48.</p>
+      </div>
+      <div>
+        <h3 class="sub">Putar di Spotify</h3>
+        {spotifyEmbeds.map((s) => <div class="spot" data-spot={s.path} data-title={s.title}><Icon name="spotify" size={30} /><div><b>{s.title}</b><small>{s.by}<Src ids={s.src} /></small><p>{s.text}</p><p class="acts"><button type="button" class="btn sm">Muat pemutar</button><a href={`https://open.spotify.com/${s.path}`} target="_blank" rel="noopener">Buka Spotify</a></p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="wrap sec">
+    <div class="sec-head"><h2>Video</h2><p>Dari video perkenalan tahun 2019 sampai panggung perdana Team Love, semuanya dari kanal resmi.</p></div>
+    <div class="vgrid">{videos.map((v) => <VideoCard id={v.id} title={v.title} meta={v.category} date={v.date} />)}</div>
+  </section>
+
+  <section id="galeri" class="wrap sec">
+    <div class="sec-head"><h2>Galeri</h2><p>Foto dari arsip Symfiony, ditambah postingan yang dibuka langsung dari akun Fiony.</p></div>
+    <div class="masonry">{photos.map((p, i) => <button type="button" class:list={["ph", p.shape]} data-photo-index={i} data-caption={p.caption} data-rights={p.rights} aria-label={`Perbesar foto: ${p.caption}`}><Photo file={p.file} sizes={p.shape === 'wide' ? '(max-width: 760px) 92vw, 580px' : '(max-width: 760px) 60vw, 400px'} /></button>)}</div>
+    <h3 class="sub">Dari akun Fiony</h3>
+    <ul class="posts">{posts.map((p) => <li><a href={postUrl(p)} data-post={p.platform} data-id={p.id} data-title={p.label} target="_blank" rel="noopener"><Icon name={p.platform} size={22} /><b>{p.label}</b><time datetime={p.date}>{tanggal(p.date)}</time></a></li>)}</ul>
+  </section>
+
+  <section id="kabar" class="wrap sec newsgrid">
+    <div>
+      <h2>Kabar terbaru</h2>
+      <ol class="news">{latest.map((n) => { const s = sourceIndex.get(n.src)!; return <li><p class="when"><time datetime={n.date}>{tanggal(n.date)}</time><span class:list={['tag', n.kind]}>{n.kind === 'official' ? 'Resmi JKT48' : 'Media'}</span></p><h3><a href={s.url} target="_blank" rel="noopener">{n.title}</a></h3><p>{n.text}</p><p class="meta">Sumber: {s.publisher}</p></li>; })}</ol>
+    </div>
+    <aside id="teater">
+      <h2>{theater.name}</h2>
+      <address>{theater.address.map((a, i) => <span>{a}{i === theater.address.length - 1 && <Src ids={theater.src} />}</span>)}</address>
+      <ul class="access">{theater.access.map((a) => <li>{a}</li>)}</ul>
+      <h3>Jadwal teater</h3>
+      <ul class="events">{events.map((e) => <li data-event={e.date}><time datetime={e.date}><b>{Number(e.date.slice(8))}</b>{new Intl.DateTimeFormat('id-ID', { month: 'short', timeZone: 'UTC' }).format(new Date(e.date))}</time><div><b>{e.title}</b><small>{e.time}, {e.by}</small></div></li>)}</ul>
+      <p id="no-events" hidden>Belum ada jadwal mendatang yang tercatat di sini. Cek jadwal terbaru di situs resmi JKT48.</p>
+      <p class="checked" id="events-note">{eventsNote}</p>
+      <p class="checked">Jadwal diperiksa {tanggal(eventsVerified)}<Src ids={['jkt48-schedule', 'idn-jadwal']} /></p>
+      <p class="btns">{theater.links.slice(0, 2).map((l, i) => <a class:list={['btn', 'sm', i && 'ghost']} href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>
+    </aside>
+  </section>
+
+  <section id="tautan" class="wrap sec">
+    <div class="sec-head"><h2>Ikuti Fiony</h2><p>Keempat akun ini resmi milik Fiony.</p></div>
+    <div class="social">{fionyLinks.map((l) => <a href={l.url} target="_blank" rel="noopener"><Icon name={l.icon} size={28} /><b>{l.label}</b><span>{l.handle}</span><small>{l.text}</small></a>)}</div>
+    <div class="res">{resources.map((g) => <div><h3 class="sub">{g.group}</h3><ul>{g.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener"><Icon name={l.icon} size={18} /><span><b>{l.label}</b><small>{l.handle}</small></span></a></li>)}</ul></div>)}</div>
+  </section>
+
+  <dialog id="lightbox" aria-label="Foto diperbesar">
+    <button class="ib" type="button" data-close aria-label="Tutup"><Icon name="close" /></button>
+    <button class="ib lb-prev" type="button" aria-label="Foto sebelumnya"><Icon name="prev" /></button>
+    <figure><img id="lb-img" alt="" /><figcaption><b id="lb-cap"></b><span id="lb-rights"></span><span id="lb-count" aria-live="polite"></span></figcaption></figure>
+    <button class="ib lb-next" type="button" aria-label="Foto berikutnya"><Icon name="next" /></button>
+  </dialog>
+</Base>

@@ -1,0 +1,6 @@
+---
+import { sourceIndex } from '../data/sources';
+const { ids } = Astro.props as { ids: string[] };
+const list = ids.map((i) => sourceIndex.get(i)!).filter(Boolean);
+---
+<span class="src">{list.map((s) => <a href={`/sumber/#${s.id}`} aria-label={`Sumber ${s.n}: ${s.publisher}`} title={`${s.publisher}: ${s.title}`}>{s.n}</a>)}</span>

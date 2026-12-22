@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { sources } from '../data/sources';
+import { tanggal } from '../data/format';
+import { site } from '../data/site';
+const typeLabel = { official: 'Resmi', media: 'Media', community: 'Komunitas' } as const;
+---
+<Base title="Sumber informasi | Symfiony" description="Daftar sumber untuk setiap fakta di Symfiony, lengkap dengan jenis sumber dan tanggal pemeriksaan." path="/sumber/">
+  <div class="wrap sec sources">
+    <h1>Sumber informasi</h1>
+    <p class="lead">Nomor kecil di halaman utama merujuk ke daftar ini. Kalau dua sumber berbeda, data resmi terbaru dari JKT48 yang dipakai.</p>
+    <h2>Data yang pernah berbeda</h2>
+    <dl class="conf">
+      <div><dt>Tanggal lahir</dt><dd>Beberapa tempat menulis 3 Februari 2002. Data JKT48 menyimpannya sebagai 3 Februari pukul 17.00 UTC, yang berarti 4 Februari pukul 00.00 WIB. Halaman profil resminya juga menampilkan 4 Februari.</dd></div>
+      <div><dt>Tinggi badan</dt><dd>Versi lama situs ini menulis 158 cm. Profil resmi JKT48 kini mencantumkan 164 cm.</dd></div>
+      <div><dt>Pengumuman single ke-27</dt><dd>Jawa Pos menulis 1 Desember 2025, sedangkan IDN Times mengutip postingan Fiony pada 1 Januari 2026. Tanggal kedua yang dipakai.</dd></div>
+      <div><dt>Tempat lahir</dt><dd>Versi lama situs ini dan wiki penggemar menulis Jakarta, sumber lain menulis Tangerang, dan data resmi JKT48 kosong. Karena belum pasti, tempat lahir tidak ditampilkan.</dd></div>
+    </dl>
+    <h2>Daftar sumber</h2>
+    <ol class="srclist">{sources.map((s, i) => <li id={s.id}><span class="n">{i + 1}</span><div><a href={s.url} target="_blank" rel="noopener">{s.title}</a><p><span class:list={['tag', s.type]}>{typeLabel[s.type]}</span> {s.publisher}{s.published && `, ${tanggal(s.published)}`}. Diperiksa {tanggal(s.checked)}.</p>{s.note && <p>{s.note}</p>}</div></li>)}</ol>
+    <p class="checked">Terakhir diperbarui {tanggal(site.lastUpdated)}. Tanggal terbit sebagian artikel media diperkirakan dari data mesin pencari.</p>
+  </div>
+</Base>

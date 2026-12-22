@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { tanggal } from '../data/format';
+const { id, title, meta, date } = Astro.props as { id: string; title: string; meta: string; date: string };
+---
+<a class="vcard" href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} data-title={title} target="_blank" rel="noopener">
+  <span class="thumb"><img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} width="480" height="360" alt="" loading="lazy" decoding="async" data-thumb /><span class="play"><Icon name="play" size={22} /></span></span>
+  <span class="vt">{title}</span>
+  <span class="vm">{meta} · <time datetime={date}>{tanggal(date)}</time></span>
+</a>

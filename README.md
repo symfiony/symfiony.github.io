@@ -1,0 +1,59 @@
+# Symfiony
+
+Situs penggemar untuk Fiony Alveria Tantri (Fiony JKT48). `#Blos20mingFiony`
+
+Dibuat dengan Astro dan TypeScript. Hasil akhirnya file statis, jadi tetap bisa memakai GitHub Pages.
+
+## Menjalankan
+
+Butuh Node.js 22.12 atau lebih baru.
+
+```sh
+npm install
+npm run dev       # server pengembangan
+npm run build     # hasil untuk situs yang tayang, di folder dist
+npm run offline   # build + folder pratinjau yang bisa dibuka tanpa server
+```
+
+`npm run build` menjalankan tiga langkah: memeriksa isi data, menyiapkan foto, lalu membuat halaman.
+
+## Memperbarui isi
+
+Semua isi ada di `src/data`. Komponen tampilan tidak perlu disentuh.
+
+| Yang ingin diubah | File |
+|---|---|
+| Biodata, tim, peran, biografi | `profile.ts` |
+| Momen karier | `timeline.ts` |
+| Lagu, panggung, Spotify | `songs.ts` |
+| Video | `videos.ts` |
+| Kabar | `news.ts` |
+| Jadwal dan info teater | `events.ts` |
+| Foto dan postingan | `gallery.ts` |
+| Akun dan tautan | `links.ts` |
+| Judul situs, deskripsi, tanggal pembaruan | `site.ts` |
+| Daftar sumber | `sources.ts` |
+
+Cara menambah satu momen karier:
+
+1. Daftarkan sumbernya di `sources.ts` dengan `id` baru dan tanggal pemeriksaan.
+2. Tambahkan objek di `milestones` pada `timeline.ts`, lalu isi `src` dengan `id` tadi.
+3. Ubah `lastUpdated` di `site.ts`.
+4. Jalankan `npm run check`. Fakta tanpa sumber, tanggal salah, atau ID video salah akan menghentikan build.
+
+Kalau tim atau peran Fiony berubah, ubah `profile.ts`, lalu cari teks lama di `src/pages/index.astro` (baris peran di bagian atas), `site.ts`, dan `public/og.png`.
+
+Status fakta di `profile.ts`: `verified` untuk data dari JKT48, akun Fiony, atau media; `secondary` untuk data yang belum dikonfirmasi. Fakta berstatus `verified` tidak boleh hanya bersumber dari wiki.
+
+## Foto
+
+Simpan foto di `public/img` dan daftarkan di `gallery.ts` bersama teks alternatif dan keterangan hak ciptanya. Enam foto lama sudah tersimpan di proyek ini, jadi situs tidak bergantung pada versi lamanya. Build membuat versi WebP di `public/img/w` dan berhenti kalau ada foto yang hilang.
+
+Gambar kecil video tetap dimuat dari YouTube.
+
+Pastikan ada izin sebelum menambah foto baru. Untuk foto dari akun Fiony atau JKT48, tambahkan postingannya ke `posts` supaya tampil lewat embed resmi.
+
+## Dokumen lain
+
+- `docs/DEPLOY.md`: cara menayangkan dan mengembalikan versi lama
+- `docs/LAPORAN-PENGUJIAN.md`: hasil pengujian

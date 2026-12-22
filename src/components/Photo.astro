@@ -1,0 +1,11 @@
+---
+import manifest from '../data/photo-manifest.json';
+import { photos } from '../data/gallery';
+const { file, sizes = '100vw', eager = false } = Astro.props as { file: string; sizes?: string; eager?: boolean };
+const p = photos.find((x) => x.file === file)!;
+const widths = (manifest as Record<string, number[]>)[file];
+const base = file.replace(/\.\w+$/, '');
+const src = `/img/${file}`;
+const srcset = widths?.length ? widths.map((w) => `/img/w/${base}-${w}.webp ${w}w`).join(', ') : undefined;
+---
+<img src={src} srcset={srcset} sizes={srcset ? sizes : undefined} width={p.w} height={p.h} alt={p.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" data-photo />
