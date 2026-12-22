@@ -119,7 +119,7 @@ if (lb) {
   lb.addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); });
 }
 
-// Sembunyikan jadwal yang sudah lewat (menurut tanggal di Jakarta)
+// Sembunyikan jadwal yang sudah lewat di antara dua pembaruan (menurut tanggal di Jakarta)
 const evs = $$('[data-event]');
 if (evs.length) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());

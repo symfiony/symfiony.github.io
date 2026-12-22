@@ -42,9 +42,16 @@ git merge renewal
 git push origin master
 ```
 
-Buka tab Actions, pilih **Deploy ke GitHub Pages**, lalu **Run workflow** dari `master`. Deploy ini langsung menggantikan situs lama.
+Buka tab Actions, pilih **Perbarui dan tayangkan**, lalu **Run workflow** dari `master`. Deploy ini langsung menggantikan situs lama.
 
-Workflow hanya berjalan kalau dijalankan manual, jadi push biasa tidak mengubah situs yang tayang.
+Setelah kode ini ada di `master`, workflow juga berjalan sendiri empat kali sehari dan menayangkan situs kalau ada data baru. Perubahan lain yang ada di `master` ikut tayang saat itu.
+
+Setelah run pertama, buka ringkasannya. Ketiga sumber harus berstatus "diperbarui" atau "tidak ada perubahan":
+
+- **HTTP 403 pada jkt48.com:** server JKT48 menolak akses dari GitHub. Situs tetap berjalan dengan data terakhir. Jangan mencoba melewati blokirnya. Jalankan `npm run update` dari komputer sendiri, lalu commit dan push `src/data/auto`.
+- **Gagal di langkah "Simpan data terbaru":** buka Settings > Actions > General > Workflow permissions, lalu pilih **Read and write permissions**.
+
+Untuk menghentikan pembaruan otomatis, buka workflow di tab Actions, klik menu titik tiga, lalu **Disable workflow**.
 
 Jangan hapus repositori, GitHub Pages, atau DNS domain, karena situs baru memakai ketiganya.
 

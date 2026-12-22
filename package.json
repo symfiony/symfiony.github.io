@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "fonts": "node scripts/fonts.mjs",
     "photos": "node scripts/photos.mjs",
+    "update": "node scripts/update.mjs",
     "check": "node scripts/check-content.mjs",
     "build": "npm run check && npm run photos && npm run fonts && astro build",
     "offline": "npm run build && node scripts/offline-preview.mjs",
