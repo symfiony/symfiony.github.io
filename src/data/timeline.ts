@@ -8,7 +8,7 @@ export const movements: Movement[] = [
   { id: 'academy', numeral: 'I', tempo: 'Andante', title: 'Academy', years: '2019–2020', intro: l('Langkah pertama sebagai trainee generasi 8.', 'First steps as an 8th generation trainee.', '8期の研究生として踏み出した最初の一歩。') },
   { id: 'team-t', numeral: 'II', tempo: 'Allegretto', title: 'Team T', years: '2020–2021', intro: l('Menjadi member inti untuk pertama kalinya.', 'Becoming a core member for the first time.', '初めて正規メンバーに。') },
   { id: 'new-era', numeral: 'III', tempo: 'Cantabile', title: 'New Era', years: '2021–2025', intro: l('Lima single dan suara penggemar yang makin besar.', 'Five singles and growing support from fans.', '5枚のシングルと、広がっていくファンの応援。') },
-  { id: 'fight', numeral: 'IV', tempo: 'Allegro con amore', title: 'JKT48 FIGHT!', years: l('2026–sekarang', '2026–present', '2026年–現在'), intro: l('Center, Team Love, lalu ban kapten.', 'Center, Team Love, then captain.', 'センター、Team Love、そしてキャプテンへ。') },
+  { id: 'fight', numeral: 'IV', tempo: 'Allegro con amore', title: 'JKT48 FIGHT!', years: l('2026–sekarang', '2026–present', '2026年–現在'), intro: l('Center, Team Love, dan Kapten.', 'Center, Team Love, and Captain.', 'センター、Team Love、そしてキャプテン。') },
 ];
 
 export const milestones: Milestone[] = [
