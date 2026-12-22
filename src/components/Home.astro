@@ -10,11 +10,11 @@ import { profile, facts, biography } from '../data/profile';
 import { movements, milestones } from '../data/timeline';
 import { songs, stages, roleLabel, spotifyEmbeds } from '../data/songs';
 import { videos } from '../data/videos';
-import { feed, others, feedChecked } from '../data/news';
-import { theater, schedule, teamName, formatTime } from '../data/events';
+import { feed, others } from '../data/news';
+import { theater } from '../data/events';
 import { photos, posts } from '../data/gallery';
 import { fionyLinks, resources } from '../data/links';
-import { formatDate, formatMonth, sourcesPath, tr, type Lang } from '../i18n/lang';
+import { formatDate, sourcesPath, tr, type Lang } from '../i18n/lang';
 import { ui, fill } from '../i18n/ui';
 const lang = Astro.currentLocale as Lang;
 const t = (v: Parameters<typeof tr>[0]) => tr(v, lang);
@@ -146,20 +146,17 @@ const postUrl = (p: (typeof posts)[number]) => p.platform === 'instagram' ? `htt
   <section id="kabar" class="wrap sec newsgrid">
     <div>
       <h2>{t(ui.news.title)}</h2>
-      <ol class="news">{feed.map((n) => <li><p class="when"><time datetime={n.date}>{d(n.date)}</time><span class:list={['tag', n.kind]}>{n.kind === 'official' ? t(ui.news.official) : t(ui.news.media)}</span></p><h3><a href={n.url} target="_blank" rel="noopener" lang={n.auto && lang !== 'id' ? 'id' : undefined}>{t(n.title)}</a></h3><p>{t(n.text)}</p><p class="meta">{fill(t(ui.news.source), { s: t(n.publisher) })}</p></li>)}</ol>
+      <ol class="news">{feed.map((n) => <li><p class="when"><time datetime={n.date}>{d(n.date)}</time><span class:list={['tag', n.kind]}>{n.kind === 'official' ? t(ui.news.official) : t(ui.news.media)}</span></p><h3><a href={n.url} target="_blank" rel="noopener">{t(n.title)}</a></h3><p>{t(n.text)}</p><p class="meta">{fill(t(ui.news.source), { s: t(n.publisher) })}</p></li>)}</ol>
       {others.length > 0 && <><h3 class="sub others-h">{t(ui.news.others)}</h3>
       <ul class="others">{others.map((n) => <li><time datetime={n.date}>{d(n.date)}</time><a href={n.url} target="_blank" rel="noopener" lang={lang !== 'id' ? 'id' : undefined}>{n.title}</a></li>)}</ul></>}
-      <p class="checked">{fill(t(ui.news.checked), { d: d(feedChecked) })}</p>
+      <p class="checked">{fill(t(ui.news.checked), { d: d(site.lastUpdated) })}</p>
     </div>
     <aside id="teater">
       <h2>{theater.name}</h2>
       <address>{theater.address.map((a, i) => <span>{t(a)}{i === theater.address.length - 1 && <Src ids={theater.src} />}</span>)}</address>
       <ul class="access">{theater.access.map((a) => <li>{t(a)}</li>)}</ul>
       <h3>{t(ui.theater.schedule)}</h3>
-      <ul class="events">{schedule.shows.map((e) => <li data-event={e.date}><time datetime={e.date}><b>{Number(e.date.slice(8))}</b>{formatMonth(e.date, lang)}</time><div><b>{e.title}</b><small>{e.time && `${formatTime(e.time, lang)} · `}{t(teamName(e.team))}</small>{e.fiony && <span class="with"><Blossom />{t(ui.theater.withFiony)}</span>}{e.fiony === null && <small>{t(ui.theater.noLineup)}</small>}</div></li>)}</ul>
-      <p id="no-events" hidden={schedule.shows.length > 0}>{t(ui.theater.none)}</p>
-      <p class="checked" id="events-note" hidden={schedule.shows.length === 0}>{t(ui.theater.note)}</p>
-      <p class="checked">{fill(t(ui.theater.checked), { d: d(schedule.checked) })}<Src ids={['jkt48-schedule']} /></p>
+      <p>{t(ui.theater.text)}</p>
       <p class="btns">{theater.links.map((l, i) => <a class:list={['btn', 'sm', i && 'ghost']} href={l.url} target="_blank" rel="noopener">{t(l.label)}</a>)}</p>
     </aside>
   </section>

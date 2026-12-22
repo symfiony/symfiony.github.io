@@ -15,5 +15,3 @@ export const home = (lang: Lang) => (lang === 'id' ? '/' : `/${lang}/`);
 export const sourcesPath = (lang: Lang) => (lang === 'id' ? '/sumber/' : `/${lang}/sources/`);
 export const formatDate = (d: string, lang: Lang) =>
   new Intl.DateTimeFormat(locale[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
-export const formatMonth = (d: string, lang: Lang) =>
-  new Intl.DateTimeFormat(locale[lang], { month: 'short', timeZone: 'UTC' }).format(new Date(d));

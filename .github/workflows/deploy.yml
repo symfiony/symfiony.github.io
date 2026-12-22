@@ -1,13 +1,8 @@
-# Memperbarui kabar dan jadwal dari sumber resmi, lalu menayangkan situs ke GitHub Pages.
-# - Otomatis empat kali sehari (sekitar 02.23, 08.23, 14.23, dan 20.23 WIB)
-# - Manual lewat tab Actions > Run workflow
-# Untuk menghentikan pembaruan otomatis: tab Actions > workflow ini > menu titik tiga > Disable workflow.
+# Hanya berjalan kalau dijalankan manual: tab Actions > Perbarui dan tayangkan > Run workflow.
+# Push ke master tidak menayangkan apa pun sampai tombol itu ditekan.
 name: Perbarui dan tayangkan
-on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '23 1,7,13,19 * * *'
-permissions: { contents: write, pages: write, id-token: write }
+on: { workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   deploy:
@@ -19,26 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: Ambil data terbaru
-        id: u
-        run: npm run update
       - run: npm run build
-      - name: Simpan data terbaru
-        if: steps.u.outputs.changed == 'true'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/data/auto
-          git commit -m 'Perbarui kabar dan jadwal'
-          git pull --rebase
-          git push
       - uses: actions/upload-pages-artifact@v3
-        if: steps.u.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         with: { path: dist }
       - id: d
-        if: steps.u.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/deploy-pages@v4
-      # Situs tetap tayang dengan data lama, tetapi run ditandai gagal supaya pemilik mendapat pemberitahuan
-      - name: Laporkan sumber yang gagal
-        if: steps.u.outputs.failed != '0'
-        run: echo "::error::Ada sumber yang gagal diambil. Lihat ringkasan run ini." && exit 1

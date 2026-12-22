@@ -1,8 +1,6 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-import { schedule } from '../data/events';
-import { feedChecked } from '../data/news';
 import { profile } from '../data/profile';
 import { fionyLinks } from '../data/links';
 import Icon from '../components/Icon.astro';
@@ -15,7 +13,6 @@ import fJa from '../assets/kaisei-opti-ja.woff2?url';
 const lang = Astro.currentLocale as Lang;
 const t = (v: Parameters<typeof tr>[0]) => tr(v, lang);
 const { title = t(site.title), description = t(site.description), page = 'home', noindex = false } = Astro.props as { title?: string; description?: string; page?: 'home' | 'sources'; noindex?: boolean };
-const updated = [site.lastUpdated, schedule.checked, feedChecked].sort().pop()!;
 const pathOf = (x: Lang) => (page === 'sources' ? sourcesPath(x) : home(x));
 const canonical = site.url + pathOf(lang);
 const ogImage = `${site.url}/og-${lang}.png`;
@@ -24,7 +21,7 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', name: site.name, url: site.url + home(lang), inLanguage: lang, description: t(site.description) },
-    { '@type': 'ProfilePage', inLanguage: lang, url: site.url + home(lang), dateModified: updated, mainEntity: { '@type': 'Person', name: profile.name, alternateName: ['Fiony JKT48', 'Fiony Alveria', 'フィオニー'], birthDate: profile.birthday, jobTitle: t(profile.position), memberOf: { '@type': 'MusicGroup', name: 'JKT48', url: 'https://jkt48.com/' }, sameAs: fionyLinks.map((l) => l.url) } },
+    { '@type': 'ProfilePage', inLanguage: lang, url: site.url + home(lang), dateModified: site.lastUpdated, mainEntity: { '@type': 'Person', name: profile.name, alternateName: ['Fiony JKT48', 'Fiony Alveria', 'フィオニー'], birthDate: profile.birthday, jobTitle: t(profile.position), memberOf: { '@type': 'MusicGroup', name: 'JKT48', url: 'https://jkt48.com/' }, sameAs: fionyLinks.map((l) => l.url) } },
   ],
 };
 ---
@@ -79,7 +76,7 @@ const ld = {
       </div>
       <div class="wrap foot-end">
         <p>{t(ui.foot.rights)} <a href={site.maintainer.x} target="_blank" rel="noopener">@vanevaan_</a></p>
-        <p>{fill(t(ui.foot.updated), { d: formatDate(updated, lang) })} <a href={site.maintainer.github} target="_blank" rel="noopener">{site.maintainer.name}</a></p>
+        <p>{fill(t(ui.foot.updated), { d: formatDate(site.lastUpdated, lang) })} <a href={site.maintainer.github} target="_blank" rel="noopener">{site.maintainer.name}</a></p>
       </div>
     </footer>
     <dialog id="player" aria-labelledby="player-title">

@@ -1,7 +1,5 @@
 import { l, type Text } from '../i18n/lang';
 import { sourceIndex } from './sources';
-import autoNews from './auto/news.json';
-import autoVideos from './auto/videos.json';
 // Kabar pilihan yang ditulis sendiri. `date` adalah tanggal terbit sumber. kind: official = pengumuman JKT48, media = pemberitaan pihak ketiga
 export interface News { date: string; title: Text; text: Text; kind: 'official' | 'media'; src: string }
 export const news: News[] = [
@@ -12,17 +10,15 @@ export const news: News[] = [
   { date: '2026-10-24', title: l('MV “Ayo Senyumlah” dirilis', '“Ayo Senyumlah” music video released', '「Ayo Senyumlah」のMVが公開'), text: l('Single ke-28 JKT48 menampilkan seluruh member inti, termasuk Fiony.', 'JKT48’s 28th single features all core members, including Fiony.', 'JKT48の28thシングルには、フィオニーを含む正規メンバー全員が参加しています。'), kind: 'official', src: 'yt-senyum' },
 ];
 
-// Kabar otomatis dari src/data/auto (diisi oleh `npm run update`) digabung dengan kabar pilihan di atas.
-// Kalau alamat sumbernya sama, versi yang ditulis sendiri yang dipakai.
-export interface FeedItem { date: string; title: Text; text: Text; kind: 'official' | 'media'; url: string; publisher: Text; auto: boolean }
-const MAX_FEED = 7;
-const curated: FeedItem[] = news.map((n) => { const s = sourceIndex.get(n.src)!; return { date: n.date, title: n.title, text: n.text, kind: n.kind, url: s.url, publisher: s.publisher, auto: false }; });
-const announcement = l('Pengumuman resmi JKT48 yang menyebut Fiony atau Team Love.', 'An official JKT48 announcement mentioning Fiony or Team Love (in Indonesian).', 'フィオニーまたはTeam Loveに関するJKT48の公式発表です（インドネシア語）。');
-const video = l('Video baru di kanal YouTube JKT48 yang menyebut Fiony atau Team Love.', 'A new video on JKT48’s YouTube channel mentioning Fiony or Team Love.', 'JKT48のYouTubeチャンネルに公開された、フィオニーまたはTeam Loveに関する動画です。');
-const automatic: FeedItem[] = [
-  ...autoNews.fiony.map((n) => ({ date: n.date, title: n.title, text: announcement, kind: 'official' as const, url: n.url, publisher: 'JKT48', auto: true })),
-  ...autoVideos.fiony.map((v) => ({ date: v.date, title: v.title, text: video, kind: 'official' as const, url: v.url, publisher: l('JKT48 di YouTube', 'JKT48 on YouTube', 'JKT48（YouTube）'), auto: true })),
-].filter((x) => !curated.some((c) => c.url === x.url));
-export const feed = [...curated, ...automatic].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_FEED);
-export const others = autoNews.others.filter((x) => !feed.some((f) => f.url === x.url));
-export const feedChecked = autoNews.checked < autoVideos.checked ? autoNews.checked : autoVideos.checked;
+export interface FeedItem extends Omit<News, 'src'> { url: string; publisher: Text }
+export const feed: FeedItem[] = news
+  .map(({ src, ...n }) => { const s = sourceIndex.get(src); if (!s) throw new Error(`news.ts: sumber "${src}" tidak ada di sources.ts`); return { ...n, url: s.url, publisher: s.publisher }; })
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+// Pengumuman umum JKT48. Judulnya dibiarkan dalam bahasa aslinya.
+export const others: { date: string; title: string; url: string }[] = [
+  { date: '2026-12-08', title: 'Pengumuman Mengenai Live Streaming AYO SENYUMLAH | JKT48 15th Anniversary Concert', url: 'https://jkt48.com/news/pengumuman-mengenai-live-streaming-ayo-senyumlah-jkt48-15th-anniversary-concert' },
+  { date: '2026-11-21', title: 'Pengumuman Mengenai JKT48 2nd Generation Special Stage “HOMECOMING: Then, Now, Always.”', url: 'https://jkt48.com/news/pengumuman-mengenai-jkt48-2nd-generation-special-stage-homecoming-then-now-always' },
+  { date: '2026-11-21', title: 'Pengumuman Mengenai Gerakan “Tularkan Senyum Bersama JKT48”', url: 'https://jkt48.com/news/pengumuman-mengenai-gerakan-tularkan-senyum-bersama-jkt48' },
+  { date: '2026-11-13', title: 'Pengumuman Mengenai Audisi JKT48 Generasi Ke-15', url: 'https://jkt48.com/news/pengumuman-mengenai-audisi-jkt48-generasi-ke-15' },
+];

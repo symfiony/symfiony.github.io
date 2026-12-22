@@ -50,12 +50,10 @@ export const ui = {
     enlarge: l('Perbesar foto: {t}', 'Enlarge photo: {t}', '写真を拡大：{t}'), posts: l('Dari akun Fiony', 'From Fiony’s accounts', 'フィオニーの投稿'),
     box: l('Foto diperbesar', 'Enlarged photo', '拡大写真'), prev: l('Foto sebelumnya', 'Previous photo', '前の写真'), next: l('Foto berikutnya', 'Next photo', '次の写真'), count: l('{n} dari {t}', '{n} of {t}', '{n} / {t}'),
   },
-  news: { title: l('Kabar terbaru', 'Latest news', '最新ニュース'), official: l('Resmi JKT48', 'JKT48 official', 'JKT48公式'), media: l('Media', 'Media', 'メディア'), source: l('Sumber: {s}', 'Source: {s}', '出典：{s}'), others: l('Pengumuman JKT48 lainnya', 'Other JKT48 announcements (in Indonesian)', 'その他のJKT48のお知らせ（インドネシア語）'), checked: l('Diperbarui otomatis dari JKT48 dan YouTube. Terakhir dicek {d}.', 'Updated automatically from JKT48 and YouTube. Last checked {d}.', 'JKT48公式サイトとYouTubeから自動更新。最終確認：{d}。') },
+  news: { title: l('Kabar terbaru', 'Latest news', '最新ニュース'), official: l('Resmi JKT48', 'JKT48 official', 'JKT48公式'), media: l('Media', 'Media', 'メディア'), source: l('Sumber: {s}', 'Source: {s}', '出典：{s}'), others: l('Pengumuman JKT48 lainnya', 'Other JKT48 announcements (in Indonesian)', 'その他のJKT48のお知らせ（インドネシア語）'), checked: l('Terakhir diperbarui {d}.', 'Last updated {d}.', '最終更新：{d}。') },
   theater: {
-    schedule: l('Jadwal teater', 'Theater schedule', '公演スケジュール'), none: l('Belum ada jadwal mendatang yang tercatat di sini. Cek jadwal terbaru di situs resmi JKT48.', 'No upcoming shows are listed here right now. See the official JKT48 site for the latest schedule.', '現在、掲載中の公演予定はありません。最新の日程はJKT48公式サイトをご確認ください。'),
-    checked: l('Diperbarui otomatis. Terakhir dicek {d}', 'Updated automatically. Last checked {d}', '自動更新。最終確認：{d}'),
-    withFiony: l('Fiony tampil', 'Fiony performs', 'フィオニー出演'), noLineup: l('Lineup belum diumumkan', 'Lineup not announced yet', '出演者未発表'),
-    note: l('Tanda bunga berarti nama Fiony ada di lineup resmi. Lineup bisa berubah, jadi cek situs JKT48 sebelum membeli tiket.', 'A flower means Fiony is in the official lineup. Lineups can change, so check the JKT48 site before buying tickets.', '花のマークは、公式の出演者リストにフィオニーの名前があることを示します。出演者は変わることがあるため、チケット購入前にJKT48公式サイトをご確認ください。'),
+    schedule: l('Jadwal teater', 'Theater schedule', '公演スケジュール'),
+    text: l('Jadwal dan lineup diumumkan JKT48 beberapa minggu sebelumnya dan bisa berubah. Cek situs resminya untuk melihat apakah Fiony tampil.', 'JKT48 announces shows and lineups a few weeks ahead, and they can change. Check the official site to see whether Fiony is performing.', '公演日程と出演者は数週間前に発表され、変更されることもあります。フィオニーの出演予定はJKT48公式サイトでご確認ください。'),
   },
   links: { title: l('Ikuti Fiony', 'Follow Fiony', 'フィオニーをフォロー'), text: l('Keempat akun ini resmi milik Fiony.', 'These four accounts are officially Fiony’s.', '以下の4つはフィオニーの公式アカウントです。') },
   foot: {

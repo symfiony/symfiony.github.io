@@ -27,9 +27,8 @@ Semua isi ada di `src/data`. Komponen tampilan tidak perlu disentuh.
 | Momen karier | `timeline.ts` |
 | Lagu, panggung, Spotify | `songs.ts` |
 | Video | `videos.ts` |
-| Kabar pilihan | `news.ts` |
+| Kabar dan pengumuman JKT48 | `news.ts` |
 | Alamat dan akses teater | `events.ts` |
-| Kabar dan jadwal otomatis | `auto/` (jangan diubah manual) |
 | Foto dan postingan | `gallery.ts` |
 | Akun dan tautan | `links.ts` |
 | Judul situs, deskripsi, tanggal pembaruan | `site.ts` |
@@ -47,24 +46,11 @@ Kalau tim atau peran Fiony berubah, ubah `profile.ts`, lalu `hero.role` di `src/
 
 Status fakta di `profile.ts`: `verified` untuk data dari JKT48, akun Fiony, atau media; `secondary` untuk data yang belum dikonfirmasi. Fakta berstatus `verified` tidak boleh hanya bersumber dari wiki.
 
-## Pembaruan otomatis
+## Pembaruan berkala
 
-Workflow `.github/workflows/deploy.yml` berjalan empat kali sehari, mengambil data terbaru, lalu menayangkan ulang situs kalau ada perubahan.
+Situs diperbarui manual, sekitar satu atau dua kali setahun. Setelah perubahan masuk ke `master`, tayangkan lewat tab Actions > **Perbarui dan tayangkan** > **Run workflow**.
 
-| Bagian | Sumber | Yang ditampilkan |
-|---|---|---|
-| Jadwal teater | jkt48.com | Enam pertunjukan berikutnya. Bunga muncul kalau Fiony ada di lineup resmi |
-| Kabar terbaru | Berita jkt48.com | Pengumuman yang menyebut Fiony, atau Team Love di judulnya |
-| Kabar terbaru | Feed YouTube JKT48 | Video yang menyebut Fiony, atau Team Love di judulnya |
-| Pengumuman JKT48 lainnya | Berita jkt48.com | Empat pengumuman umum terbaru, tanpa info penjualan |
-
-- Menjalankan sendiri: `npm run update`, lalu commit `src/data/auto`.
-- Kabar yang ditulis di `news.ts` tetap tampil. Kalau sumbernya sama dengan kabar otomatis, versi di `news.ts` yang dipakai, jadi kabar penting bisa dilengkapi terjemahan.
-- Judul otomatis tampil dalam bahasa aslinya.
-- Kalau sumber tidak bisa diambil, data terakhir tetap tampil dan run di tab Actions ditandai gagal.
-- Biodata, perjalanan, lagu, dan galeri tetap diperbarui manual.
-
-Data JKT48 diambil dari alamat yang dipakai situs mereka sendiri, bukan API yang didokumentasikan untuk umum. Alamatnya bisa berubah sewaktu-waktu. Kalau JKT48 meminta berhenti, nonaktifkan workflow ini.
+Jadwal teater tidak disalin ke situs ini. Pengunjung diarahkan ke jadwal resmi JKT48. Berita juga tidak diambil otomatis, karena jkt48.com menolak akses dari server GitHub.
 
 ## Bahasa
 
